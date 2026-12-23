@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F0F14" />
+  <meta name="description" content="Bhavna — Interactive AI roleplay chat with slow-burn storylines, live Bond/Tension tracking, and Android APK." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <title>Bhavna — AI Characters. Real Drama.</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fixed Light-Weight Scroll-Animated Background -->
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="scrollCanvas"></canvas>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <!-- Preload Overlay -->
+  <div class="preload-overlay" id="preloadOverlay" aria-hidden="true">
+    <div class="preload-pill">
+      <span class="preload-label" id="preloadLabel">Loading… 0%</span>
+      <div class="preload-track">
+        <div class="preload-fill" id="preloadFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav clay-glass-card" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">
+        <img src="./assets/logo.png" alt="Bhavna logo" class="nav-logo" width="32" height="32" />
+        <span class="nav-wordmark">Bhavna</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#storylines" class="nav-link">Popular Stories</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="btn btn-primary btn-nav" href="https://bhavna.onrender.com" target="_blank" rel="noopener noreferrer">
+          Launch App
+        </a>
+        <button
+          type="button"
+          class="mobile-dots-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenuDrawer"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile 3-Dot Dropdown Menu -->
+    <div class="mobile-drawer clay-glass-card hidden" id="mobileMenuDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#features" class="mobile-nav-item">Features</a>
+        <a href="#storylines" class="mobile-nav-item">Popular Stories</a>
+        <a href="#how-it-works" class="mobile-nav-item">How It Works</a>
+        <a href="#contact" class="mobile-nav-item">Contact</a>
+      </div>
+
+      <div class="mobile-drawer-cta">
+        <a class="btn btn-primary btn-sm" href="https://github.com/aaddi1/Bhavna-App/releases/latest" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.82 11.03 3.7 13.06 3.53 15.3h16.94c-.17-2.24-1.29-4.27-2.87-5.82zM9 13.25a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm6 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>
+          <span>Download Android APK</span>
+        </a>
+      </div>
+
+      <div class="mobile-social-label">Follow &amp; Connect</div>
+      <div class="mobile-social-grid">
+        <a class="social-pill-btn" href="https://www.instagram.com/aryansharma.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="social-pill-btn" href="https://www.linkedin.com/in/aryan-sharma11/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="social-pill-btn" href="https://github.com/aaddi1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="social-pill-btn" href="https://x.com/aryan56710" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="social-pill-btn" href="mailto:aaddisharmarkczw@gmail.com?subject=Bhavna%20App">Email</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+  </div>
+
+  <!-- Foreground Content -->
+  <main class="content-shell" id="top">
+    <!-- 1. Open Editorial Hero + App Download & QR Card -->
+    <section class="section-hero">
+      <div class="hero-layout">
+        <div class="hero-copy-col">
+          <div class="hero-brand-row">
+            <img src="./assets/logo.png" alt="Bhavna App Icon" class="hero-inline-logo" width="52" height="52" />
+            <span class="glass-pill">HAR KAHANI, DIL SE</span>
+          </div>
+          <h1 class="hero-title">AI characters.<br />Real drama.<br /><span class="hero-title-accent">You&rsquo;re the lead.</span></h1>
+          <p class="hero-tagline">
+            Slow-burn Hinglish &amp; English roleplay chat with scene-aware pacing and live Bond, Love, Hate &amp; Tension meters.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://bhavna.onrender.com" target="_blank" rel="noopener noreferrer">
+              Launch Web App
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/aaddi1/Bhavna-App/releases/latest" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.82 11.03 3.7 13.06 3.53 15.3h16.94c-.17-2.24-1.29-4.27-2.87-5.82zM9 13.25a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm6 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>
+              <span>Download Android APK</span>
+            </a>
+          </div>
+
+          <div class="hero-follow-row" aria-label="Social Links">
+            <span class="follow-caption">Follow:</span>
+            <a class="social-pill-btn" href="https://www.instagram.com/aryansharma.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="social-pill-btn" href="https://www.linkedin.com/in/aryan-sharma11/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="social-pill-btn" href="https://github.com/aaddi1" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="social-pill-btn" href="https://x.com/aryan56710" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="social-pill-btn" href="mailto:aaddisharmarkczw@gmail.com?subject=Bhavna%20App">Email</a>
+          </div>
+        </div>
+
+        <aside class="clay-glass-card download-qr-card hover-lift">
+          <span class="glass-pill">Get Bhavna App</span>
+          <h2 class="qr-card-title">Scan to Download APK</h2>
+          <div class="qr-frame">
+            <img
+              src="./assets/qr-download.svg"
+              alt="QR code to download Bhavna Android APK"
+              class="qr-image"
+              width="176"
+              height="176"
+            />
+          </div>
+          <p class="qr-card-sub">
+            Point your Android camera to grab the latest release APK directly from GitHub Releases.
+          </p>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/aaddi1/Bhavna-App/releases/latest" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.82 11.03 3.7 13.06 3.53 15.3h16.94c-.17-2.24-1.29-4.27-2.87-5.82zM9 13.25a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm6 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>
+            <span>Direct APK Release</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. What Makes Bhavna Interesting -->
+    <section class="section-block reveal-up" id="features" aria-label="What Makes Bhavna Interesting">
+      <div class="section-heading-wrap">
+        <span class="glass-pill">Why Bhavna Hits Differently</span>
+        <h2 class="section-heading">Every feature is designed to make you feel the story</h2>
+        <p class="section-sub">
+          Built for immersive, emotionally grounded storytelling—never rushed, never generic.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="clay-glass-card feature-card feature-wide hover-lift">
+          <div class="clay-icon-badge" aria-hidden="true">&#10024;</div>
+          <div>
+            <h3 class="feature-title">Slow-Burn Hinglish &amp; English Roleplay</h3>
+            <p class="feature-desc">
+              Conversations unfold naturally beat by beat instead of rushing to generic endings. Characters stay in character with realistic pacing, subtle subtext, and Hinglish dialogue that feels alive.
+            </p>
+          </div>
+        </article>
+
+        <article class="clay-glass-card feature-card hover-lift">
+          <div class="clay-icon-badge" aria-hidden="true">&#10084;&#65039;</div>
+          <h3 class="feature-title">Live Bond / Love / Hate / Tension Meters</h3>
+          <p class="feature-desc">
+            Every reply, choice, and silence shifts dynamic relationship meters in real time—so trust and chemistry are earned, not handed out.
+          </p>
+        </article>
+
+        <article class="clay-glass-card feature-card hover-lift">
+          <div class="clay-icon-badge" aria-hidden="true">&#127916;</div>
+          <h3 class="feature-title">Scene-Aware Storytelling &amp; [TURN] State</h3>
+          <p class="feature-desc">
+            Persistent location/time context banners and live <code>[TURN]</code> state tracking keep every scene grounded across long multi-turn sessions.
+          </p>
+        </article>
+
+        <article class="clay-glass-card feature-card hover-lift">
+          <div class="clay-icon-badge" aria-hidden="true">&#128241;</div>
+          <h3 class="feature-title">Mobile-First Claymorphic + Liquid Glass UI</h3>
+          <p class="feature-desc">
+            Tactile clay surfaces and frosted liquid glass cards crafted for smooth one-handed play on iPhone, Android APK, and desktop browsers.
+          </p>
+        </article>
+
+        <article class="clay-glass-card feature-card hover-lift">
+          <div class="clay-icon-badge" aria-hidden="true">&#128274;</div>
+          <h3 class="feature-title">Secure Firebase / Google Sign-In</h3>
+          <p class="feature-desc">
+            Sign in with Email, Mobile OTP, or Google to keep your accounts, custom roles, and story progress safely synced and protected.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Popular Stories Carousel (All 11 Stories with Hover Expand) -->
+    <section class="section-block reveal-up" id="storylines" aria-label="Popular Stories">
+      <div class="section-heading-wrap">
+        <span class="glass-pill">11 Popular Worlds</span>
+        <h2 class="section-heading">Popular Stories</h2>
+        <p class="section-sub">
+          Shows powered by AI, driven by you. Hover or swipe through slow-burn dramas, campus rivalries, contracts, and cozy twists.
+        </p>
+      </div>
+
+      <div class="carousel-shell clay-glass-card" id="storyCarouselShell">
+        <div class="carousel-controls-bar">
+          <span class="carousel-hint">Hover a story to preview &bull; Swipe or use arrows</span>
+          <div class="carousel-arrows">
+            <button type="button" class="carousel-btn" id="storyPrev" aria-label="Previous storyline">&#8592;</button>
+            <button type="button" class="carousel-btn" id="storyNext" aria-label="Next storyline">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport" id="storyCarouselViewport">
+          <div class="carousel-track" id="storyCarouselTrack">
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/still-yours-meera.jpg" alt="Still Yours (Meera)" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Second Chance • Drama</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Still Yours (Meera)</h3>
+                <p class="story-hook">Three years after walking away, one rainy evening brings back everything left unsaid.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/kiara-ceo-contract.jpg" alt="Kiara: CEO Contract" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Office • High Tension</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Kiara: CEO Contract</h3>
+                <p class="story-hook">A strict six-month clause, late-night boardrooms, and zero room for feelings.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/sanvi-boss-wife.jpg" alt="Sanvi: Boss Wife" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Slow Burn • Secret</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Sanvi: Boss Wife</h3>
+                <p class="story-hook">Polite smiles at company galas hide sharp glances when nobody else is watching.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/aanya-broken-heart.jpg" alt="Aanya: Broken Heart" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Emotional • Healing</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Aanya: Broken Heart</h3>
+                <p class="story-hook">She swore off trusting anyone again—until a quiet rooftop conversation changes the night.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/campus-ke-kisse.jpg" alt="Campus Ke Kisse" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">College • Banter</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Campus Ke Kisse</h3>
+                <p class="story-hook">Late canteen chai, fest rehearsals, and rumors that spread faster than exam results.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/ananya-doctor-wife.jpg" alt="Ananya: Doctor Wife" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Hospital • Slice of Life</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Ananya: Doctor Wife</h3>
+                <p class="story-hook">Double shifts and cold coffee—two busy lives trying to find five quiet minutes together.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/isha-she-hates-me.jpg" alt="Isha: She Hates Me" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Rivals • Slow Burn</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Isha: She Hates Me</h3>
+                <p class="story-hook">Every project ends in an argument, yet she is the first person waiting outside when it rains.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/arrange-marriage-vala-love.jpg" alt="Arrange Marriage Vala Love" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Family • Romance</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Arrange Marriage Vala Love</h3>
+                <p class="story-hook">Two strangers sharing a Rampur home, learning each other's habits one cup of tea at a time.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/system-unlimited-paisa.jpg" alt="System: Unlimited Paisa" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Sci-Fi • Power</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">System: Unlimited Paisa</h3>
+                <p class="story-hook">An impossible balance hits your account at midnight—and everyone suddenly watches your next move.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/when-innocence-blamed.jpg" alt="When Innocence Blamed" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Mystery • Campus</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">When Innocence Blamed</h3>
+                <p class="story-hook">A university scandal points every finger at you, and only one witness knows the truth.</p>
+              </div>
+            </article>
+
+            <article class="story-slide-card">
+              <img class="story-poster" src="./assets/stories/accidental-roommate.jpg" alt="Accidental Roommate" loading="lazy" decoding="async" />
+              <div class="story-top-pill"><span class="story-tag">Cozy • Introvert</span></div>
+              <div class="story-glass-overlay">
+                <h3 class="story-title">Accidental Roommate</h3>
+                <p class="story-hook">One lease mix-up, two opposite personalities, and a quiet flat that suddenly feels less empty.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works -->
+    <section class="section-block reveal-up" id="how-it-works" aria-label="How It Works">
+      <div class="section-heading-wrap">
+        <span class="glass-pill">Simple Flow</span>
+        <h2 class="section-heading">How It Works</h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="clay-glass-card step-card hover-lift">
+          <span class="step-num">01</span>
+          <h3 class="feature-title">Pick a Storyline</h3>
+          <p class="feature-desc">
+            Choose from curated Hinglish &amp; English worlds or cast your own custom character and scene.
+          </p>
+        </article>
+
+        <article class="clay-glass-card step-card hover-lift">
+          <span class="step-num">02</span>
+          <h3 class="feature-title">Shape the Bond</h3>
+          <p class="feature-desc">
+            Every choice shifts live Trust, Love, Tension, and Guard meters as the story unfolds turn by turn.
+          </p>
+        </article>
+
+        <article class="clay-glass-card step-card hover-lift">
+          <span class="step-num">03</span>
+          <h3 class="feature-title">Sync &amp; Continue Anywhere</h3>
+          <p class="feature-desc">
+            Pick up your exact conversation seamlessly across Web, iOS, and Android with secure cloud sync.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Creator & Contact Form Section -->
+    <section class="section-block reveal-up" id="contact" aria-label="Creator and Contact">
+      <div class="section-heading-wrap">
+        <span class="glass-pill">Let&rsquo;s Get In Touch</span>
+        <h2 class="section-heading">Creator &amp; Contact</h2>
+      </div>
+
+      <div class="creator-contact-grid">
+        <div class="clay-glass-card author-card hover-lift">
+          <div class="author-avatar-ring">
+            <img
+              src="./assets/author-avatar.png"
+              alt="Aryan Sharma — Creator of Bhavna"
+              class="author-avatar"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="author-info">
+            <span class="glass-pill">Creator &amp; Author</span>
+            <h3 class="author-name">Aryan Sharma</h3>
+            <p class="author-role">3D Designer &amp; Creative Engineer</p>
+            <p class="author-bio">
+              Designer &amp; builder behind Bhavna — crafting expressive AI characters, slow-burn Hinglish storytelling, and tactile Claymorphic + Liquid Glass interfaces.
+            </p>
+            <div class="author-links">
+              <a class="btn btn-secondary btn-sm" href="https://aaddi1.github.io/My-Portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/aaddi1" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/aaddi1/Bhavna-App/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+            </div>
+            <div class="social-row">
+              <a class="social-pill-btn" href="https://www.instagram.com/aryansharma.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a class="social-pill-btn" href="https://www.linkedin.com/in/aryan-sharma11/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="social-pill-btn" href="https://x.com/aryan56710" target="_blank" rel="noopener noreferrer">X</a>
+              <a class="social-pill-btn" href="mailto:aaddisharmarkczw@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="clay-glass-card contact-card">
+          <span class="glass-pill">Contact &amp; Feedback</span>
+          <h3 class="contact-title">Send a Message</h3>
+          <form class="contact-form" id="contactForm">
+            <div class="form-field">
+              <label class="form-label" for="contactName">Your Name</label>
+              <input class="form-input" id="contactName" type="text" placeholder="Aanya, Kabir..." maxlength="60" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="contactEmail">Your Email</label>
+              <input class="form-input" id="contactEmail" type="email" placeholder="you@example.com" maxlength="100" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="contactMessage">Message / Bug Report</label>
+              <textarea class="form-input form-textarea" id="contactMessage" rows="3" placeholder="Share feedback, story ideas, or report a bug..." maxlength="600" required></textarea>
+            </div>
+            <div class="contact-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Send Message</button>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/aaddi1/Bhavna-App/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issue</a>
+            </div>
+            <p class="form-status hidden" id="contactStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Multi-Column Footer + License -->
+    <footer class="site-footer">
+      <div class="clay-glass-card footer-shell">
+        <div class="footer-columns">
+          <div class="footer-col footer-brand-col">
+            <div class="footer-brand-head">
+              <img src="./assets/logo.png" alt="Bhavna logo" class="nav-logo" width="32" height="32" />
+              <span class="nav-wordmark">Bhavna</span>
+            </div>
+            <p class="footer-muted">
+              Har Kahani, Dil Se — Slow-burn AI storytelling &amp; interactive character chat.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">Product</h4>
+            <a href="https://bhavna.onrender.com" target="_blank" rel="noopener noreferrer">Launch Web App</a>
+            <a href="https://github.com/aaddi1/Bhavna-App/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
+            <a href="#storylines">Popular Stories</a>
+            <a href="#features">Features</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">Support &amp; Community</h4>
+            <a href="https://github.com/aaddi1/Bhavna-App/issues" target="_blank" rel="noopener noreferrer">Report a Bug</a>
+            <a href="#contact">Contact</a>
+            <a href="https://aaddi1.github.io/My-Portfolio/" target="_blank" rel="noopener noreferrer">My Portfolio</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">Legal</h4>
+            <span class="footer-muted">Proprietary / Private Source</span>
+            <span class="footer-muted">Public Release Hub Only</span>
+          </div>
+        </div>
+
+        <div class="footer-license-row">
+          &copy; 2026 Bhavna by Aryan Sharma &bull; Private Source / Proprietary License — Public showcase &amp; release hub only. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
