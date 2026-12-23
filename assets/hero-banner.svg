@@ -73,7 +73,7 @@
   <text x="480" y="166" text-anchor="middle" fill="url(#accentText)" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" letter-spacing="-1">Bhavna</text>
 
   <!-- Romantic Subtitle -->
-  <text x="480" y="206" text-anchor="middle" fill="#e7e1f5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="500">Some stories aren&rsquo;t meant to be rushed &mdash; they&rsquo;re meant to be felt.</text>
+  <text x="480" y="206" text-anchor="middle" fill="#e7e1f5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="500">Some stories aren’t meant to be rushed — they’re meant to be felt.</text>
 
   <!-- Animated Accent Line -->
   <rect x="380" y="232" width="200" height="4" rx="2" fill="url(#pillGrad)">
@@ -82,5 +82,5 @@
   </rect>
 
   <!-- Footer Tag -->
-  <text x="480" y="266" text-anchor="middle" fill="#b9b0cf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">Slow-Burn Hinglish &amp; English AI Roleplay &bull; Claymorphic &amp; Liquid Glass UI</text>
+  <text x="480" y="266" text-anchor="middle" fill="#b9b0cf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">Slow-Burn Hinglish &amp; English AI Roleplay • Claymorphic &amp; Liquid Glass UI</text>
 </svg>

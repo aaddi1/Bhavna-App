@@ -22,7 +22,7 @@
   <!-- Left: Claymorphic Relationship Meter Card -->
   <g filter="url(#cardDrop)">
     <rect x="28" y="28" width="286" height="264" rx="24" fill="url(#glassSurface)" stroke="#ffffff" stroke-opacity="0.2" />
-    <text x="50" y="64" fill="#f3b883" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">[TURN: 04] &bull; RAINY BALCONY</text>
+    <text x="50" y="64" fill="#f3b883" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">[TURN: 04] • RAINY BALCONY</text>
     <text x="50" y="92" fill="#ffffff" font-family="Georgia, serif" font-size="22" font-weight="700">Live Bond Meters</text>
 
     <!-- Love Meter -->
@@ -57,12 +57,12 @@
     <!-- AI Bubble -->
     <rect x="358" y="48" width="420" height="82" rx="18" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.15" />
     <text x="376" y="74" fill="#f3b883" font-family="-apple-system, sans-serif" font-size="12" font-style="italic">*Baarish ki boondein railing par rukti hain. Woh chai ka cup pakde mudti hai.*</text>
-    <text x="376" y="98" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="500">Meera: &ldquo;Itni raat ko bina bataye aane ki aadat</text>
-    <text x="376" y="117" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="500">abhi tak gayi nahi tumhari?&rdquo;</text>
+    <text x="376" y="98" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="500">Meera: “Itni raat ko bina bataye aane ki aadat</text>
+    <text x="376" y="117" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="500">abhi tak gayi nahi tumhari?”</text>
 
     <!-- User Bubble -->
     <rect x="466" y="146" width="364" height="52" rx="18" fill="url(#bubbleUser)" />
-    <text x="484" y="177" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">&ldquo;Agar bata kar aata, toh tum darwaza kholti?&rdquo;</text>
+    <text x="484" y="177" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">“Agar bata kar aata, toh tum darwaza kholti?”</text>
 
     <!-- Typing Indicator Pill -->
     <rect x="358" y="216" width="176" height="44" rx="22" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18" />
