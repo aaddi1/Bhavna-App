@@ -5,9 +5,6 @@
   var FRAME_DIR = './frames/';
   var canvas = document.getElementById('scrollCanvas');
   var ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
-  var preloadOverlay = document.getElementById('preloadOverlay');
-  var preloadLabel = document.getElementById('preloadLabel');
-  var preloadFill = document.getElementById('preloadFill');
   var progressFill = document.getElementById('scrollProgressFill');
 
   var bitmaps = new Array(FRAME_COUNT);
@@ -121,18 +118,11 @@
 
   function markLoaded() {
     loadedCount += 1;
-    var pct = Math.round((loadedCount / FRAME_COUNT) * 100);
-    if (preloadLabel) preloadLabel.textContent = 'Loading… ' + pct + '%';
-    if (preloadFill) preloadFill.style.width = pct + '%';
-    if (loadedCount >= FRAME_COUNT && preloadOverlay) {
-      preloadOverlay.classList.add('is-ready');
-      updateLayoutMetrics();
-    }
   }
 
   function preloadFrames() {
     var supportsBitmap = typeof window.createImageBitmap === 'function';
-    var concurrency = 4;
+    var concurrency = 6;
     var nextToFetch = 0;
 
     function loadOne(idx) {
