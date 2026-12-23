@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-label="Bhavna — Har Kahani, Dil Se">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0b1a" />
+      <stop offset="50%" stop-color="#191330" />
+      <stop offset="100%" stop-color="#28162d" />
+    </linearGradient>
+    <radialGradient id="glowRose" cx="25%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#e14b5a" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#e14b5a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowPeach" cx="80%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#f3b883" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#f3b883" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glassCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="accentText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#f7d6be" />
+      <stop offset="100%" stop-color="#f3b883" />
+    </linearGradient>
+    <linearGradient id="pillGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f3b883" />
+      <stop offset="100%" stop-color="#e14b5a" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#05040c" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="340" rx="28" fill="url(#bgGrad)" />
+  <rect width="960" height="340" rx="28" fill="url(#glowRose)" />
+  <rect width="960" height="340" rx="28" fill="url(#glowPeach)" />
+
+  <!-- Floating Ambient Orbs -->
+  <circle cx="150" cy="85" r="52" fill="#e14b5a" opacity="0.18">
+    <animate attributeName="cy" values="85;70;85" dur="6s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="820" cy="255" r="68" fill="#f3b883" opacity="0.16">
+    <animate attributeName="cy" values="255;238;255" dur="7s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Claymorphic Liquid Glass Main Card -->
+  <rect x="64" y="42" width="832" height="256" rx="34" fill="url(#glassCard)" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" filter="url(#softShadow)" />
+  <!-- Inner Top Highlight -->
+  <rect x="66" y="44" width="828" height="252" rx="32" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1" />
+
+  <!-- Floating Sparkles & Heart -->
+  <g opacity="0.85">
+    <path d="M126 112 C126 105, 136 105, 136 112 C136 105, 146 105, 146 112 C146 121, 136 127, 136 127 C136 127, 126 121, 126 112 Z" fill="#e14b5a">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-8; 0,0" dur="4.2s" repeatCount="indefinite" />
+    </path>
+    <circle cx="822" cy="108" r="4" fill="#f3b883">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="795" cy="134" r="2.5" fill="#ffffff">
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="156" cy="236" r="3" fill="#f3b883">
+      <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.6s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Pill Tag -->
+  <rect x="378" y="72" width="204" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#f3b883" stroke-opacity="0.45" />
+  <text x="480" y="92" text-anchor="middle" fill="#f3b883" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="2">HAR KAHANI, DIL SE</text>
+
+  <!-- Brand Wordmark -->
+  <text x="480" y="166" text-anchor="middle" fill="url(#accentText)" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" letter-spacing="-1">Bhavna</text>
+
+  <!-- Romantic Subtitle -->
+  <text x="480" y="206" text-anchor="middle" fill="#e7e1f5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="500">Some stories aren&rsquo;t meant to be rushed &mdash; they&rsquo;re meant to be felt.</text>
+
+  <!-- Animated Accent Line -->
+  <rect x="380" y="232" width="200" height="4" rx="2" fill="url(#pillGrad)">
+    <animate attributeName="width" values="140;220;140" dur="4.5s" repeatCount="indefinite" />
+    <animate attributeName="x" values="410;370;410" dur="4.5s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Footer Tag -->
+  <text x="480" y="266" text-anchor="middle" fill="#b9b0cf" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">Slow-Burn Hinglish &amp; English AI Roleplay &bull; Claymorphic &amp; Liquid Glass UI</text>
+</svg>
