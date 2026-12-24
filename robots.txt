@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aaddi1.github.io/Bhavna-App/sitemap.xml
